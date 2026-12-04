@@ -1,0 +1,14 @@
+name: nightly
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      code:
+        description: exit code
+        default: '0'
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit ${{ github.event.inputs.code || 0 }}
